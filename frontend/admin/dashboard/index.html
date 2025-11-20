@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Customer Intent Brain</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🧠</div>
+                    <h2>AI Intent Brain</h2>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="intents">
+                    <span class="nav-icon">🎯</span>
+                    <span>Intents</span>
+                </a>
+                <a href="#" class="nav-item" data-section="tools">
+                    <span class="nav-icon">🔧</span>
+                    <span>Tools</span>
+                </a>
+                <a href="#" class="nav-item" data-section="rag">
+                    <span class="nav-icon">📚</span>
+                    <span>Knowledge Base</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="sectionTitle">Overview</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                    <div class="avatar">👤</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💬</div>
+                            <div class="stat-info">
+                                <h3 id="totalConversations">0</h3>
+                                <p>Total Conversations</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <h3 id="totalIntents">8</h3>
+                                <p>Intent Categories</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔧</div>
+                            <div class="stat-info">
+                                <h3 id="totalTools">5</h3>
+                                <p>Active Tools</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h3 id="successRate">0%</h3>
+                                <p>Success Rate</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>System Status</h3>
+                            <div class="status-list">
+                                <div class="status-item">
+                                    <span>Intent Service</span>
+                                    <span class="status-badge" id="intentStatus">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>RAG Service</span>
+                                    <span class="status-badge" id="ragStatus">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>LLM Service</span>
+                                    <span class="status-badge" id="llmStatus">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span>Tools Service</span>
+                                    <span class="status-badge" id="toolsStatus">Checking...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Intents Section -->
+                <section id="intents" class="section">
+                    <div class="card">
+                        <h3>Intent Classification</h3>
+                        <div class="test-intent">
+                            <input type="text" id="intentTestInput" placeholder="Enter text to classify...">
+                            <button id="testIntentBtn" class="btn-primary">Classify</button>
+                        </div>
+                        <div id="intentResult" class="intent-result"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Available Intents</h3>
+                        <div id="intentsList" class="intents-list">Loading...</div>
+                    </div>
+                </section>
+
+                <!-- Tools Section -->
+                <section id="tools" class="section">
+                    <div class="card">
+                        <h3>Available Tools</h3>
+                        <div id="toolsList" class="tools-list">Loading...</div>
+                    </div>
+                </section>
+
+                <!-- RAG Section -->
+                <section id="rag" class="section">
+                    <div class="card">
+                        <h3>Ingest Documents</h3>
+                        <div class="ingest-form">
+                            <textarea id="documentText" placeholder="Enter document text..." rows="6"></textarea>
+                            <button id="ingestBtn" class="btn-primary">Ingest Document</button>
+                        </div>
+                        <div id="ingestResult" class="result-message"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Search Knowledge Base</h3>
+                        <div class="search-form">
+                            <input type="text" id="searchQuery" placeholder="Search query...">
+                            <button id="searchBtn" class="btn-primary">Search</button>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="section">
+                    <div class="card">
+                        <h3>API Settings</h3>
+                        <p class="info-text">Update your .env file with the following keys:</p>
+                        <ul class="settings-list">
+                            <li>OPENAI_API_KEY - Required for LLM and embeddings</li>
+                            <li>SUPABASE_URL - Required for database</li>
+                            <li>SUPABASE_KEY - Required for database</li>
+                            <li>API_PORT - Default: 8000</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

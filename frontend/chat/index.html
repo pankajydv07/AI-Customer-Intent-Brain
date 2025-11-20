@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Intent Brain - Chat Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="chat-wrapper">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">🧠</div>
+                        <h1>AI Customer Support</h1>
+                    </div>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI assistant. I can help you with account inquiries, transactions, payments, and more. How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intent Display -->
+            <div class="intent-display" id="intentDisplay" style="display: none;">
+                <div class="intent-content">
+                    <span class="intent-label">Detected Intent:</span>
+                    <span class="intent-value" id="intentValue"></span>
+                    <span class="intent-confidence" id="intentConfidence"></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-wrapper">
+                <form class="chat-input-form" id="chatForm">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Type your message..." 
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="send-button" id="sendButton">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </form>
+                <div class="quick-actions">
+                    <button class="quick-action" data-message="What is my account balance?">💰 Check Balance</button>
+                    <button class="quick-action" data-message="Show my recent transactions">📊 Transactions</button>
+                    <button class="quick-action" data-message="I want to make a payment">💸 Make Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
